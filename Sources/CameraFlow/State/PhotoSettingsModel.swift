@@ -131,7 +131,10 @@ final class PhotoSettingsModel {
     }
 
     /// Sets the format from its sub-panel. The camera monitors its scene again when the format of the next photo moves.
+    /// A format the app fixed stays: the panel shows the one in effect, which may differ from it while the camera or
+    /// the output cannot take the fixed one.
     func select(photoFormat: CameraFlowPhotoFormat) {
+        guard state.photoFormat.isUserAdjustable else { return }
         followingCaptureFormat { select(\.photoFormat, photoFormat) }
     }
 
@@ -319,9 +322,12 @@ extension PhotoSettingsModel {
     }
 
     /// Formats the Format panel shows, in the stock order: the ones the widest output the user may pick takes, so
-    /// the row keeps its options whatever the quality is. None while the app fixed the format.
+    /// the row keeps its options whatever the quality is. While the app fixed the format, only the format in effect,
+    /// so the row still says what the photos are taken in. None until the camera has started.
     var offeredPhotoFormats: [CameraFlowPhotoFormat] {
-        guard state.photoFormat.isUserAdjustable else { return [] }
+        guard state.photoFormat.isUserAdjustable else {
+            return availablePhotoFormats.isEmpty ? [] : [effectivePhotoFormat]
+        }
         let available = photoFormats(within: quality.widestOutput)
         return CameraFlowPhotoFormat.allCases.filter(available.contains)
     }
