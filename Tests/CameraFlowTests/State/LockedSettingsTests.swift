@@ -45,7 +45,7 @@ struct LockedSettingsTests {
         #expect(settings.offeredPhotoFormats.isEmpty)
         await model.start()
         #expect(settings.deliversPhotos(within: settings.output))
-        #expect(settings.offeredPhotoFormats.isEmpty)
+        #expect(settings.offeredPhotoFormats == [.heif])
         #expect(settings.availablePhotoFormats == [.heif, .raw])
         await model.capture()
         let request = try #require(service.captureRequests.first)
@@ -54,6 +54,20 @@ struct LockedSettingsTests {
         let capture = try #require(captures.first)
         #expect(try CaptureTestSupport.isSquare(capture))
         try captures.forEach(CaptureTestSupport.discardFiles)
+    }
+
+    @Test("A fixed format the camera cannot take shows the one in effect, and choosing it keeps the fixed one")
+    func fixedFormatFallback() async {
+        var state = CameraFlowInitialState()
+        state.photoFormat = .fixed(.raw)
+        let service = RecordingCameraService(backPhotoCapabilities: CaptureTestSupport.narrowCapabilities)
+        let model = makeCaptureModel(service: service, initialState: state)
+        let settings = model.settings
+        await model.start()
+        #expect(settings.offeredPhotoFormats == [.heif])
+        settings.select(photoFormat: .heif)
+        #expect(settings.photoFormat == .raw)
+        #expect(settings.effectivePhotoFormat == .heif)
     }
 
     @Test("Live Photo fixed on takes Live Photos without a control")

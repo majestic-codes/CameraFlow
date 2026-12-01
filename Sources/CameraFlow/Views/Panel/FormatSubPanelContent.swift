@@ -12,9 +12,9 @@ import SwiftUI
 /// Options of the Format sub-panel: HEIF or RAW, the quality where the user picks it, and the footnote.
 ///
 /// Only the formats the running camera and the flow offer now are shown, and the one in effect is selected. A
-/// format stands in its row alone too. A row the app fixed, or that the output leaves no option for, is left out
-/// with its label. The rows share their columns, which stand where `FormatPanelColumns` puts them for the words of
-/// the language and the width of the card.
+/// format stands in its row alone too, and a format the app fixed is shown alone, selected. A quality row the app
+/// fixed, or that the output leaves no option for, is left out with its label. The rows share their columns, which
+/// stand where `FormatPanelColumns` puts them for the words of the language and the width of the card.
 ///
 /// The quality row comes with the approximate size of one photo as the footnote, which follows the quality, the
 /// aspect ratio and the format. A format the chosen quality rules out (RAW) stays in its row dimmed and inert, so

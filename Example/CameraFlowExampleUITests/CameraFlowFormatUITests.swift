@@ -53,11 +53,11 @@ final class CameraFlowFormatUITests: XCTestCase, CameraFlowDriving {
         XCTAssertTrue(waitUntilEnabled(option("raw", in: app)))
     }
 
-    func testLockedFormatHasNoFormatRow() throws {
+    func testLockedFormatShowsOnlyTheFormatInEffect() throws {
         let app = launchFlow(["-cameraFlowSubPanel", "format", "-cameraFlowLock", "format"])
 
         XCTAssertTrue(waitUntilHittable(option("high", in: app)))
-        XCTAssertFalse(option("heif", in: app).exists)
+        XCTAssertTrue(waitUntilSelected(option("heif", in: app)))
         XCTAssertFalse(option("raw", in: app).exists)
     }
 
